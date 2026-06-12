@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "version": "2.2-RC",
+    "last_updated": "2026-01-10",
+    "population": "Colorectal Liver Metastases (CRLM)",
+    "n_base_cases": 250,
+    "description": "Baseline fractal distribution for MVI prediction"
+  },
+  "fractal_metrics": {
+    "Interface_Df": {
+      "MVI_negative": {
+        "mean": 1.152,
+        "std_dev": 0.045,
+        "range": [1.08, 1.25]
+      },
+      "MVI_positive": {
+        "mean": 1.428,
+        "std_dev": 0.082,
+        "range": [1.32, 1.65]
+      },
+      "unit": "Dimensionless",
+      "significance_threshold_p": 0.001
+    },
+    "Lacunarity_Lambda": {
+      "MVI_negative": {
+        "mean": 0.021,
+        "std_dev": 0.005
+      },
+      "MVI_positive": {
+        "mean": 0.058,
+        "std_dev": 0.012
+      }
+    }
+  },
+  "anatomical_thresholds": {
+    "D_min_vessel_mm": {
+      "high_risk_cutoff": 2.0,
+      "moderate_risk_cutoff": 5.0
+    }
+  },
+  "model_coefficients": {
+    "intercept": -4.52,
+    "beta_interface_df": 2.85,
+    "beta_d_min": -0.42,
+    "beta_afp_log": 0.15
+  }
+}

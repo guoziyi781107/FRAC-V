@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>FRACV</class>
+ <widget class="qMRMLWidget" name="FRACV">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>350</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>FRAC-V: Fractal-Anatomical Interaction</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   
+   <widget class="ctkCollapsibleButton" name="AnalysisCollapsibleButton">
+    <property name="text">
+     <string>1. 核心分析配置</string>
+    </property>
+    <layout class="QFormLayout" name="formLayout">
+     <item row="0" column="0">
+      <widget class="QLabel" name="label_input">
+       <string>动脉期影像 (AP):</string>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="qMRMLNodeComboBox" name="InputVolumeSelector">
+       <property name="nodeTypes">
+        <stringlist><string>vtkMRMLScalarVolumeNode</string></stringlist>
+       </property>
+       <property name="noneEnabled"><bool>false</bool></property>
+       <property name="addEnabled"><bool>false</bool></property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="label_mask">
+       <string>肿瘤分割 (Mask):</string>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="qMRMLNodeComboBox" name="InputSegmentationSelector">
+       <property name="nodeTypes">
+        <stringlist><string>vtkMRMLSegmentationNode</string></stringlist>
+       </property>
+       <property name="noneEnabled"><bool>false</bool></property>
+       <property name="addEnabled"><bool>false</bool></property>
+      </widget>
+     </item>
+     <item row="2" column="0" colspan="2">
+      <widget class="QPushButton" name="ApplyButton">
+       <property name="minimumSize">
+        <size><width>0</width><height>45</height></size>
+       </property>
+       <property name="text">
+        <string>🚀 启动全自动分形分析</string>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">font-weight: bold; color: white; background-color: #2c3e50;</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+
+   <widget class="ctkCollapsibleButton" name="AuditCollapsibleButton">
+    <property name="text">
+     <string>2. 审计与存证设置</string>
+    </property>
+    <layout class="QFormLayout" name="auditLayout">
+     <item row="0" column="0">
+      <widget class="QLabel" name="label_output">
+       <string>结果保存路径:</string>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="ctkPathLineEdit" name="OutputPathSelector">
+       <property name="filters">
+        <set>ctkPathLineEdit::Dirs</set>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0" colspan="2">
+      <widget class="QPushButton" name="CaptureButton">
+       <property name="text">
+        <string>📸 生成单例影像存证</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+
+   <widget class="QGroupBox" name="ResultGroupBox">
+    <property name="title">
+     <string>实时计算状态</string>
+    </property>
+    <layout class="QVBoxLayout" name="resultVerticalLayout">
+     <widget class="QLabel" name="DfResultLabel">
+      <property name="text">
+       <string>分形维数 (Df): 等待计算...</string>
+      </property>
+      <property name="font">
+       <font><pointsize>11</pointsize><weight>75</weight></font>
+      </property>
+     </widget>
+     <widget class="QProgressBar" name="AnalysisProgressBar">
+      <property name="value"><number>0</number></property>
+     </widget>
+    </layout>
+   </widget>
+
+   <spacer name="verticalSpacer">
+    <property name="orientation"><enum>Qt::Vertical</enum></property>
+   </spacer>
+  </layout>
+ </widget>
+
+ <customwidgets>
+  <customwidget>
+   <class>ctkCollapsibleButton</class>
+   <extends>QWidget</extends>
+  </customwidget>
+  <customwidget>
+   <class>ctkPathLineEdit</class>
+   <extends>QWidget</extends>
+  </customwidget>
+  <customwidget>
+   <class>qMRMLNodeComboBox</class>
+   <extends>QWidget</extends>
+  </customwidget>
+  <customwidget>
+   <class>qMRMLWidget</class>
+   <extends>QWidget</extends>
+  </customwidget>
+ </customwidgets>
+</ui>

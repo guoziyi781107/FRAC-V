@@ -1,0 +1,11 @@
+import json
+import os
+
+def load_benchmarks(self):
+    data_path = os.path.join(os.path.dirname(__file__), 'Resources', 'Data', 'benchmark_stats.json')
+    with open(data_path, 'r') as f:
+        stats = json.load(f)
+    
+    # 提取 MVI 正组的临界均值
+    self.high_risk_mean = stats['fractal_metrics']['Interface_Df']['MVI_positive']['mean']
+    return stats

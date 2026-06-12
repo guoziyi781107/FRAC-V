@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+# 极其重要：忽略所有本地测试用的医学影像数据，防止患者隐私泄露
+*.dcm
+*.nrrd
+*.nii
+*.nii.gz
+/TestData/
